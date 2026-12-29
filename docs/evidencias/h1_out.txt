@@ -1,0 +1,10 @@
+00:00 +0: loading /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito1_movements_bloc_test.dart
+00:00 +0: H1 · MovementsBloc actualiza un movimiento y el stream emite el resumen actualizado
+00:00 +1: H1 · MovementsBloc emite fallo si se intenta actualizar un movimiento inexistente
+00:00 +2: H1 · MovementsBloc emite fallo cuando el alta lanza una excepción
+00:00 +3: H1 · MovementsBloc emite fallo cuando la eliminación lanza una excepción
+00:00 +4: H1 · MovementsBloc emite fallo cuando el stream de lectura falla
+00:00 +5: H1 · MovementsBloc permite reintentar la carga después de un fallo del stream
+00:00 +6: All tests passed!
+Analyzing wallet_unsaac...                                      
+No issues found! (ran in 1.5s)

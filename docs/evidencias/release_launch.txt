@@ -1,0 +1,7 @@
+Starting: Intent { cmp=pe.edu.unsaac.wallet_unsaac/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: pe.edu.unsaac.wallet_unsaac/.MainActivity
+TotalTime: 8587
+WaitTime: 9138
+Complete

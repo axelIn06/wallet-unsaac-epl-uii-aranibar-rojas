@@ -1,0 +1,20 @@
+00:00 +0: loading /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart
+00:00 +0: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · HttpWeatherRepository interpreta una respuesta 200 y consulta los parámetros de Cusco
+00:00 +1: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · HttpWeatherRepository un código HTTP distinto de 200 lanza WeatherHttpException
+00:00 +2: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · HttpWeatherRepository un timeout lanza WeatherTimeoutException
+00:00 +3: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · HttpWeatherRepository un fallo de conexión lanza WeatherNetworkException
+00:00 +4: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · HttpWeatherRepository un cuerpo que no es JSON lanza WeatherFormatException
+00:00 +5: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · HttpWeatherRepository un JSON sin los campos requeridos lanza WeatherFormatException
+00:00 +6: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · WeatherBloc reintenta después de un fallo y termina en éxito
+00:00 +7: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · DashboardCalculator calcula totales, categorías y serie mensual sin filtros
+00:00 +8: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · DashboardCalculator filtra por tipo de movimiento
+00:00 +9: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · DashboardCalculator aplica un rango de fechas inclusivo por día
+00:00 +10: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · DashboardCalculator combina filtro de tipo y de fechas
+00:00 +11: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · DashboardCalculator un rango invertido o una lista vacía producen un panel vacío
+00:00 +12: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · DashboardCalculator desempata categorías por nombre cuando el monto coincide
+00:00 +13: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · Gráficas CategoryChart dibuja un PieChart con las categorías
+00:00 +14: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · Gráficas CategoryChart muestra un estado vacío
+00:00 +15: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · Gráficas MonthlyChart dibuja un BarChart con los meses
+00:00 +16: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · Gráficas MonthlyChart muestra un estado vacío
+00:00 +17: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · Gráficas DashboardPage integra ambas gráficas con datos
+00:00 +18: All tests passed!

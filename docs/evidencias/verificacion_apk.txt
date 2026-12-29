@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Axel Barnaby Aranibar Rojas, OU=EPIIS, O=UNSAAC, L=Cusco, ST=Cusco, C=PE
+Signer #1 certificate SHA-256 digest: 917d4c2e16a3ac234608ae927ab5f302302e4d67028eb316e9e8d29cf15cffca
+Signer #1 certificate SHA-1 digest: 6e72f8b0126838da5b85367d37734442e38c440b
+Signer #1 certificate MD5 digest: b26cf5ba0c39747a3640fdddd80d557e
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 0dec10865f0feee4c35ed0345b1fc973d3946a602a6df242148e8218d96f11d6
+Signer #1 public key SHA-1 digest: 756e9783454a22969e14b206a3e77415a364b0f3
+Signer #1 public key MD5 digest: ac30207146e2dbed67d1e5f377bc5ec8

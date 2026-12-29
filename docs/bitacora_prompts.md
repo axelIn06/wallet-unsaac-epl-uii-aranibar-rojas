@@ -1,28 +1,42 @@
 # Bitácora de prompts — Wallet UNSAAC RC 2
 
-> **Plantilla.** Registra aquí cada ejecución relevante. El informe incluye una
-> versión resumida; conserva esta bitácora en el repositorio para trazabilidad.
-> No pegues secretos ni datos personales.
+Registro cronológico del método Devin aplicado al desarrollo del release candidate 2.0 (`release/2.0-rc2`, etiqueta `v2.0.0-rc2`). El texto completo de los prompts P0–P9 y las iteraciones de reparación (`P×R`) se conserva en el Anexo A del informe. Sin secretos ni datos personales reales.
 
 | ID | Fecha | Herramienta / modelo | Hito | Prompt (resumen) | Respuesta de la IA (síntesis) | Decisión (aceptado / corregido / rechazado) | Verificación |
 |---|---|---|---|---|---|---|---|
-| P0 | | | Exploración | | | | |
-| P1 | | | Plan | | | | |
-| P2 | | | H1 | | | | |
-| P3 | | | H2 | | | | |
-| P4 | | | H3 | | | | |
-| P5 | | | H4 | | | | |
-| P6 | | | H4 | | | | |
-| P7 | | | H5 | | | | |
-| P8 | | | H5 | | | | |
-| P9 | | | Cierre | | | | |
-| R1 | | | Corrección | | | | |
-| R2 | | | Corrección | | | | |
+| P0 | 29/12/2026 | Antigravity (Gemini) | Exploración | Explorar `wallet_unsaac` sin modificar código: mapa de capas, lista de `TODO(hitoN)`, 5 riesgos y línea base de pruebas. | Entregó mapa por capas (`presentation → domain ← data`), inventario de los 18 `TODO(hito1..5)`, riesgos técnicos y diagnóstico de incompatibilidad de Dart SDK `^3.12.0`. | Aceptado con corrección de entorno (`P0-R1`) | Lectura directa de `lib/`, `test/` y ejecución de `flutter test` (30/30 base, +5/-41 acceptance). |
+| P0-R1 | 29/12/2026 | Antigravity (Gemini) | Corrección | Reparar fallo de `flutter pub get` por restricción `sdk: ^3.12.0` frente a Flutter 3.41.6 / Dart 3.11.4 local. | Diagnosticó versiones compatibles (`sdk: ^3.11.0`, `equatable: ^2.0.7`, `go_router: ^17.5.0`, `fake_cloud_firestore: ^4.0.0`) sin alterar APIs usadas. | Corregido y aceptado | Commit `0d8f27c`; `flutter pub get`, `flutter analyze` (0 issues) y `test/base` (30/30). |
+| P1 | 29/12/2026 | Antigravity (Gemini) | Plan | Diseñar plan ejecutable de 5 hitos, commits atómicos, pruebas propias y Definition of Done sin editar código. | Definió secuencia H1→H2→H3→H4a→H4b→H5a→H5b con checkpoints Git, ≥ 8 pruebas nuevas y criterios de cobertura ≥ 70 %. | Aceptado | Contraste con `Guia_Evaluacion_Practica_Laboratorio_UII_UNSAAC.pdf` y rúbrica C1–C10. |
+| P2 | 29/12/2026 | Antigravity (Gemini) | H1 | Implementar `MovementUpdated`, manejo de errores de escritura y stream en `MovementsBloc` manteniendo `emit.forEach` y `emit.isDone`. | Completó `_onUpdated`, centralizó errores con mensajes estables y `onError` del stream sin `StreamSubscription` manual ni emisión duplicada de `Ready`. | Aceptado tras revisar diff | Commit `cc64985`; `hito1_movements_bloc_test.dart` (6/6), `test/base` (30/30), `flutter analyze` limpio. |
+| P3 | 29/12/2026 | Antigravity (Gemini) | H2 | Implementar `AuthStarted` con `emit.forEach`, `AuthErrorMapper` (anti-enumeración) y `authRedirect` puro con matriz completa en `GoRouter`. | Implementó suscripción reactiva en `AuthBloc`, unificó mensajes de credenciales inválidas y protegió rutas privadas para `Initial`/`Loading`/`Failure`/`Unauthenticated`. | Aceptado tras verificar matriz 6/6 | Commit `8ace505`; `hito2_auth_router_test.dart` (12/12), `test/base` (30/30), `flutter analyze` limpio. |
+| P4 | 29/12/2026 | Antigravity (Gemini) | H3 | Implementar `FirestoreWalletRepository` (`users/{uid}/transactions`, orden descendente, `WriteBatch` en `clear`) y endurecer `firestore.rules`. | Implementó CRUD completo derivando `uid` de `uidProvider`, sin guardar campo `id` en el documento, y reglas con `request.auth.uid == uid` y validación de tipos. | Corregido (se eliminó cadena de comentario que disparaba verificación estática) y aceptado | Commit `7c06b49`; `hito3_firestore_repository_test.dart` (8/8), `hito3_rules_test.dart` (2/2), `flutter analyze` limpio. |
+| P5 | 29/12/2026 | Antigravity (Gemini) | H4a | Endurecer `HttpWeatherRepository` (timeout 8 s, status ≠ 200, red, JSON inválido) y habilitar `WeatherRetryRequested` en `WeatherBloc`. | Clasificó excepciones preservando `WeatherException` con `rethrow` y conectó `_onRetry` al flujo `Loading → Ready/Failure`. | Aceptado tras revisar orden de cláusulas `on` | Commit `afb8b71`; `hito4_weather_test.dart` (7/7), `flutter analyze` limpio. |
+| P6 | 29/12/2026 | Antigravity (Gemini) | H4b | Implementar `DashboardCalculator` (filtros inclusivos, categorías, serie mensual), `CategoryChart`, `MonthlyChart` y memoización en `DashboardPage`. | Implementó cálculo puro sin `DateTime.now()`, gráficas `fl_chart` con estados vacíos exactos y memoización por identidad de lista/filtro. | Aceptado tras verificar empates y saldos negativos | Commit `edf534a`; `hito4_dashboard_test.dart` (11/11), 76/76 pruebas acumuladas en verde. |
+| P7 | 29/12/2026 | Antigravity (Gemini) | H5a | Auditar pruebas, agregar ≥ 8 pruebas propias (mocktail, widgets, benchmark N=1000, E2E), medir cobertura ≥ 70 % y perfilar en DevTools. | Creó 15 pruebas nuevas en `test/extra/` e `integration_test/app_test.dart`; generó dos fallos iniciales (firma de `AppDependencies.demo` y timeout en `WeatherCard`). | Corregido en `P7-R1` y aceptado | Commit `ee5e5a6`; 91/91 pruebas en verde, cobertura 82.3 % (1192/1448), benchmark 0.681 ms. |
+| P7-R1 | 29/12/2026 | Antigravity (Gemini) | Corrección | Diagnosticar `TimeoutException` en la prueba de widget `WeatherCard muestra error y recupera lectura al pulsar Reintentar`. | Identificó deadlock en `FakeAsync` al invocar `await bloc.close()` mientras `BlocProvider.value` mantenía suscrito al `BlocBuilder`; migró a `BlocProvider(create: ...)`. | Corregido y aceptado | `test/extra/widgets_flow_test.dart` (4/4 en 2 s), suite completa 91/91 en 5 s. |
+| P8 | 29/12/2026 | Antigravity (Gemini) | H5b | Configurar `INTERNET` y `allowBackup=false`, `key.properties.example`, firma condicional Gradle, `.gitignore`, AAB/APK firmados y docs. | Configuró firma condicional, R8 y `.gitignore`; el primer `bundleRelease` falló por incompatibilidad AGP 9.0.1/Gradle 9.1.0 con Flutter 3.41.6 local. | Corregido en `P8-R1` y aceptado | AAB 44 MB (`jar verified`), APK 51.5 MB (`apksigner` v2 OK), `./tool/verificar_entrega.sh --coverage` con 0 fallos. |
+| P8-R1 | 29/12/2026 | Antigravity (Gemini) | Corrección | Resolver error de compilación Gradle (`android.newDsl=true` / `kotlin { compilerOptions }`) y alinear `ndkVersion` en `android/`. | Alineó AGP `8.11.1`, Gradle `8.14`, Kotlin `2.3.0` (`id("kotlin-android")` + `compilerOptions`), `ndkVersion = "28.2.13676358"` y `abiFilters`. | Corregido y aceptado | AAB firmado (44 MB) y APK firmado (51.5 MB) generados y verificados criptográficamente. |
+| P9 | 29/12/2026 | Antigravity (Gemini) | Cierre | Revisión adversarial del diff completo, coherencia informe-repositorio, escaneo de secretos, verificación final y guion de defensa. | Auditó commits, `git ls-files`, cobertura por capa, limitaciones aceptadas (`cmdline-tools` / emulador Firestore) y preparó 10 preguntas de defensa. | Aceptado | `./tool/verificar_entrega.sh --coverage` (0 fallos), tag `v2.0.0-rc2` publicado. |
 
-## Notas de iteración
+## Notas de iteración (P×R)
 
-- **Fallo detectado:**
-- **Cómo se diagnosticó:**
-- **Prompt de reparación usado:**
-- **Prueba de regresión agregada:**
-- **Aprendizaje:**
+### Iteración P0-R1 — Restricción de Dart SDK
+- **Fallo detectado:** `flutter pub get` falló al resolver dependencias porque `pubspec.yaml` exigía `sdk: ^3.12.0` mientras el entorno local contaba con Flutter 3.41.6 / Dart 3.11.4.
+- **Cómo se diagnosticó:** Lectura directa de la salida de `flutter pub get` y verificación con `flutter --version`.
+- **Prompt de reparación usado:** Plantilla `P×R` solicitando el ajuste mínimo de rangos en `pubspec.yaml` sin alterar APIs públicas ni pruebas de aceptación.
+- **Prueba de regresión agregada:** Ejecución completa de `flutter analyze` (0 observaciones) y `test/base` (30/30 en verde) antes de iniciar H1 (commit `0d8f27c`).
+- **Aprendizaje:** Verificar el entorno real en P0 evita atribuir errores de versión de SDK a bugs de lógica en los hitos.
+
+### Iteración P7-R1 — Deadlock de `bloc.close()` en `testWidgets`
+- **Fallo detectado:** `TimeoutException` tras 10 minutos en `WeatherCard muestra error y recupera lectura al pulsar Reintentar` (`test/extra/widgets_flow_test.dart`).
+- **Cómo se diagnosticó:** Ejecución aislada de `widgets_flow_test.dart`: los otros tres casos pasaban en < 1 s y solo el primer caso bloqueaba en `await bloc.close()` tras `BlocProvider.value`, debido a que `BlocBuilder` seguía montado dentro de la zona `FakeAsync`.
+- **Prompt de reparación usado:** Plantilla `P×R` pidiendo identificar la causa raíz del bloqueo del stream y delegar el ciclo de vida del `WeatherBloc` al árbol de widgets.
+- **Prueba de regresión agregada:** `WeatherCard muestra error y recupera lectura al pulsar Reintentar` usando `BlocProvider<WeatherBloc>(create: ...)` (pasa en < 1 s; suite completa 91/91 en 5 s, commit `ee5e5a6`).
+- **Aprendizaje:** En pruebas de widgets con `flutter_bloc`, `BlocProvider(create: ...)` garantiza el cierre ordenado en `dispose()`; `BlocProvider.value` seguido de `await bloc.close()` antes de desmontar bloquea el `StreamController`.
+
+### Iteración P8-R1 — Incompatibilidad de AGP 9.0.1 / Kotlin DSL con Flutter 3.41.6
+- **Fallo detectado:** `flutter build appbundle --release` falló en fase de configuración Gradle por `Unresolved reference 'compilerOptions'` y deprecación `BaseAppModuleExtension` de AGP 9.0.1.
+- **Cómo se diagnosticó:** Inspección del stack trace de Gradle y contraste entre `android/settings.gradle.kts` (AGP 9.0.1 / Gradle 9.1.0) y el toolchain compatible con Flutter 3.41.6.
+- **Prompt de reparación usado:** Plantilla `P×R` para alinear AGP `8.11.1`, Gradle `8.14`, Kotlin `2.3.0` (`id("kotlin-android")` + `compilerOptions`), `ndkVersion = "28.2.13676358"` y `abiFilters`.
+- **Prueba de regresión agregada:** Compilación de `app-release.aab` (44 MB) y `app-release.apk` (51.5 MB) + verificación criptográfica con `jarsigner -verify -certs`, `apksigner verify --verbose --print-certs` y `aapt2 dump badging`.
+- **Aprendizaje:** Al cambiar de versión menor de Flutter entre la generación del código base y el entorno local, el acoplamiento entre `flutter_tools/gradle`, AGP y el plugin de Kotlin debe validarse explícitamente antes de firmar el artefacto release.

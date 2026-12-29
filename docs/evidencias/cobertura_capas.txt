@@ -1,0 +1,19 @@
+== Resumen de cobertura por capa (coverage/lcov.info) ==
+Capa                                  Cubiertas    Totales  Cobertura  Estado
+------------------------------------------------------------------------------
+Dominio (lib/features/*/domain)             128        142      90.1%  [OK] >= 70%
+Datos (lib/features/*/data)                 208        236      88.1%  [OK] >= 70%
+Presentacion (BLoC y widgets)               713        891      80.0%  [OK] >= 70%
+Core y app (lib/core, app.dart)             143        179      79.9%  [OK] >= 70%
+------------------------------------------------------------------------------
+TOTAL GLOBAL (50 archivos)                 1192       1448      82.3%  [OK] CUMPLE (>= 70%)
+
+Archivos clave al 100% de cobertura:
+  [OK] 100.0% ( 52/ 52)  lib/app.dart
+  [OK] 100.0% ( 50/ 50)  lib/features/dashboard/domain/services/dashboard_calculator.dart
+  [OK] 100.0% ( 50/ 50)  lib/features/dashboard/presentation/widgets/monthly_chart.dart
+  [OK] 100.0% ( 48/ 48)  lib/features/auth/presentation/blocs/auth_bloc.dart
+  [OK] 100.0% ( 45/ 45)  lib/features/wallet/presentation/widgets/balance_card.dart
+  [OK] 100.0% ( 30/ 30)  lib/features/dashboard/presentation/widgets/category_chart.dart
+  [OK] 100.0% ( 28/ 28)  lib/features/weather/domain/entities/weather_snapshot.dart
+  [OK] 100.0% ( 21/ 21)  lib/core/theme/app_theme.dart

@@ -1,0 +1,140 @@
+
+== Entorno ==
+  Flutter: Flutter 3.41.6 • channel stable • https://github.com/flutter/flutter.git
+  Proyecto: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac
+
+== Análisis estático ==
+Analyzing wallet_unsaac...                                      
+No issues found! (ran in 2.3s)
+  [OK]   flutter analyze sin observaciones
+
+== Pruebas ==
+00:00 +0: loading /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart
+00:00 +0: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · HttpWeatherRepository interpreta una respuesta 200 y consulta los parámetros de Cusco
+00:00 +1: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · HttpWeatherRepository un código HTTP distinto de 200 lanza WeatherHttpException
+00:00 +2: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · HttpWeatherRepository un timeout lanza WeatherTimeoutException
+00:00 +3: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · HttpWeatherRepository un fallo de conexión lanza WeatherNetworkException
+00:00 +4: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · HttpWeatherRepository un cuerpo que no es JSON lanza WeatherFormatException
+00:00 +5: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · HttpWeatherRepository un JSON sin los campos requeridos lanza WeatherFormatException
+00:00 +6: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_weather_test.dart: H4 · WeatherBloc reintenta después de un fallo y termina en éxito
+00:00 +7: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository watchSummary emite una colección vacía al inicio
+00:00 +8: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository alta: escribe en users/{uid}/transactions y genera id
+00:00 +9: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository lectura: ordena por fecha descendente
+00:00 +10: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository actualización: modifica el documento existente
+00:00 +11: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository baja: elimina el documento
+00:00 +12: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository vaciar: elimina todos los documentos en un batch
+00:00 +13: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository aislamiento: otro usuario no ve los documentos de user-1
+00:00 +14: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository sin usuario autenticado no permite operar
+00:00 +15: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito1_movements_bloc_test.dart: H1 · MovementsBloc actualiza un movimiento y el stream emite el resumen actualizado
+00:00 +16: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito1_movements_bloc_test.dart: H1 · MovementsBloc actualiza un movimiento y el stream emite el resumen actualizado
+00:00 +17: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito1_movements_bloc_test.dart: H1 · MovementsBloc actualiza un movimiento y el stream emite el resumen actualizado
+00:00 +18: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito1_movements_bloc_test.dart: H1 · MovementsBloc emite fallo si se intenta actualizar un movimiento inexistente
+00:00 +19: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito1_movements_bloc_test.dart: H1 · MovementsBloc emite fallo cuando el alta lanza una excepción
+00:00 +20: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito1_movements_bloc_test.dart: H1 · MovementsBloc emite fallo cuando la eliminación lanza una excepción
+00:00 +21: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito1_movements_bloc_test.dart: H1 · MovementsBloc emite fallo cuando el stream de lectura falla
+00:00 +22: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito1_movements_bloc_test.dart: H1 · MovementsBloc permite reintentar la carga después de un fallo del stream
+00:00 +23: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito1_movements_bloc_test.dart: H1 · MovementsBloc permite reintentar la carga después de un fallo del stream
+00:00 +24: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito2_auth_router_test.dart: H2 · authRedirect mientras se restaura la sesión no se muestra el área privada
+00:00 +25: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito2_auth_router_test.dart: H2 · authRedirect un fallo de autenticación tampoco da acceso al área privada
+00:00 +26: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito2_auth_router_test.dart: H2 · authRedirect con sesión, las rutas privadas se permiten
+00:00 +27: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito2_auth_router_test.dart: H2 · authRedirect con sesión, login y registro redirigen a la billetera
+00:00 +28: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito2_auth_router_test.dart: H2 · authRedirect las rutas públicas se permiten sin sesión
+00:00 +29: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito2_auth_router_test.dart: H2 · AuthErrorMapper traduce los códigos principales de Firebase Auth
+00:00 +30: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito2_auth_router_test.dart: H2 · AuthErrorMapper traduce también los códigos del repositorio demo
+00:00 +31: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito2_auth_router_test.dart: H2 · AuthErrorMapper un error desconocido usa el mensaje genérico
+00:00 +32: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito2_auth_router_test.dart: H2 · AuthBloc restaura la sesión vigente al arrancar
+00:00 +33: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito2_auth_router_test.dart: H2 · AuthBloc emite sesión no autenticada cuando no hay usuario
+00:00 +34: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito2_auth_router_test.dart: H2 · AuthBloc refleja el cierre de sesión en el estado
+00:01 +35: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · DashboardCalculator calcula totales, categorías y serie mensual sin filtros
+00:01 +36: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · DashboardCalculator filtra por tipo de movimiento
+00:01 +37: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · DashboardCalculator aplica un rango de fechas inclusivo por día
+00:01 +38: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · DashboardCalculator combina filtro de tipo y de fechas
+00:01 +39: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · DashboardCalculator un rango invertido o una lista vacía producen un panel vacío
+00:01 +40: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · DashboardCalculator desempata categorías por nombre cuando el monto coincide
+00:01 +41: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · Gráficas CategoryChart dibuja un PieChart con las categorías
+00:01 +42: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +43: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +44: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +45: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +46: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +47: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +48: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +49: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +50: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +51: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +52: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +53: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +54: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +55: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +56: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +57: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +58: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +58: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/mocktail_blocs_and_mappers_test.dart: H5 · Benchmark de rendimiento del panel DashboardCalculator calcula 1 000 movimientos por debajo de 16 ms
+[EPL-UII BENCHMARK] N=1000 | avg=0.772 ms | categories=6 | months=12
+00:01 +59: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +60: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +61: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +62: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) WeatherCard muestra error y recupera lectura al pulsar Reintentar
+00:01 +63: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito4_dashboard_test.dart: H4 · Gráficas DashboardPage integra ambas gráficas con datos
+00:01 +64: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) DashboardPage aplica filtros de Ingresos, Egresos y Limpiar
+00:02 +65: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) MonthlyChart soporta barras con saldos negativos y positivos
+00:02 +66: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:02 +67: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:02 +68: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:02 +69: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:02 +70: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:02 +71: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:02 +72: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:02 +73: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:02 +74: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:02 +75: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:03 +76: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:03 +77: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:03 +78: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:03 +79: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:03 +80: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:03 +81: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:03 +82: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:03 +83: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:03 +84: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:03 +85: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:03 +86: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/extra/widgets_flow_test.dart: H5 · Pruebas de widgets (WeatherCard, DashboardPage, Flujo completo) Flujo completo: login, alta de movimiento, panel, tema y cierre de sesión
+00:03 +87: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/base/demo_auth_repository_test.dart: DemoAuthRepository inicia sesión con las credenciales demo
+00:03 +88: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/base/demo_auth_repository_test.dart: DemoAuthRepository rechaza contraseña incorrecta con código wrong-password
+00:03 +89: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/base/demo_auth_repository_test.dart: DemoAuthRepository registra un usuario nuevo y evita duplicados
+00:03 +90: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/base/demo_auth_repository_test.dart: DemoAuthRepository cierra sesión y notifica null por el stream
+00:04 +91: All tests passed!
+  [OK]   Suite completa en verde (con cobertura)
+
+== Cobertura ==
+  Líneas cubiertas: 1190 de 1448 (82.2 %)
+  [OK]   Cobertura de líneas ≥ 70 %
+  [AVISO] lcov no está instalado; se usó el cálculo con awk sobre lcov.info
+
+== Reglas de Firestore ==
+  [OK]   Las reglas comparan request.auth.uid con el uid de la ruta
+  [OK]   Las reglas exigen request.auth != null
+  [OK]   Las reglas no contienen condiciones «if true»
+  [OK]   Las reglas no usan un comodín global
+
+== Android, firma y secretos ==
+  [OK]   Permiso INTERNET en el manifiesto principal
+  [OK]   Plantilla de credenciales de firma (android/key.properties.example)
+  [OK]   Lectura de key.properties en Gradle
+  [OK]   Bloque signingConfigs en Gradle
+  [OK]   key.properties excluido en .gitignore
+  [OK]   Almacenes de claves excluidos en .gitignore
+  [OK]   No se detectaron patrones evidentes de credenciales
+
+== Documentación y release ==
+  [OK]   Checklist de publicación (docs/checklist_publicacion.md)
+  [OK]   Revisión de seguridad (docs/seguridad.md)
+  [OK]   Informe de rendimiento (docs/rendimiento.md)
+  [OK]   README con comandos de verificación
+  [AVISO] Hay archivos locales de firma; verifica que no estén versionados
+  [OK]   AAB de release encontrado
+
+== Resumen ==
+  Fallos: 0 · Avisos: 2
+
+Verificación completada sin fallos.

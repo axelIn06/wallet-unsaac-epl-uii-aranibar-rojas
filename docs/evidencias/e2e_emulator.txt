@@ -1,0 +1,10 @@
+00:00 +0: loading /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/integration_test/app_test.dart
+Running Gradle task 'assembleDebug'...                          
+Note: /Users/axel/.pub-cache/hosted/pub.dev/cloud_firestore-7.1.0/android/src/main/java/io/flutter/plugins/firebase/firestore/utils/PipelineStageHandlers.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Running Gradle task 'assembleDebug'...                             13.0s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...           4.5s
+00:00 +0: EPL-UII flujo E2E: acceso, CRUD, panel con gráficas y cierre de sesión
+00:23 +1: (tearDownAll)
+00:28 +1: All tests passed!

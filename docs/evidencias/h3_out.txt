@@ -1,0 +1,13 @@
+00:00 +0: loading /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart
+00:00 +0: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_rules_test.dart: (setUpAll)
+00:00 +0: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository watchSummary emite una colección vacía al inicio
+00:00 +1: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository watchSummary emite una colección vacía al inicio
+00:00 +2: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository watchSummary emite una colección vacía al inicio
+00:00 +3: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository alta: escribe en users/{uid}/transactions y genera id
+00:00 +4: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository lectura: ordena por fecha descendente
+00:00 +5: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository actualización: modifica el documento existente
+00:00 +6: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository baja: elimina el documento
+00:00 +7: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository vaciar: elimina todos los documentos en un batch
+00:00 +8: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository aislamiento: otro usuario no ve los documentos de user-1
+00:00 +9: /Users/axel/Documents/Semestre26-2/DS2/EvaluacionPracticaSegundaUnidad/Entrega/wallet_unsaac/test/acceptance/hito3_firestore_repository_test.dart: H3 · FirestoreWalletRepository sin usuario autenticado no permite operar
+00:00 +10: All tests passed!
