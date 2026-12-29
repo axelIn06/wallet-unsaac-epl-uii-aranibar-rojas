@@ -1,24 +1,32 @@
 rules_version = '2';
 
-// ---------------------------------------------------------------------------
-// REGLAS DE CLOUD FIRESTORE — WALLET UNSAAC
-//
-// ATENCIÓN: esta es la versión inicial (insegura) del repositorio base.
-// Permite leer y escribir cualquier documento a cualquier cliente. Es una
-// vulnerabilidad deliberada para el Hito 3.
-//
-// TODO(hito3): reemplazar por reglas que:
-//   1. exijan request.auth != null;
-//   2. comparen request.auth.uid == uid;
-//   3. cubran solo users/{uid}/transactions/{txId};
-//   4. no dejen ningún comodín global ni `if true`.
-//
-// Luego valida en el emulador o en Firebase Console con dos usuarios.
-// ---------------------------------------------------------------------------
+// Reglas de seguridad de Cloud Firestore para Wallet UNSAAC (RC 2.0).
+// Aislamiento estricto por usuario autenticado y validación de esquema.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if true;
+    match /users/{uid}/transactions/{txId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      function isValidTransaction(data) {
+        let allowedFields = ['title', 'category', 'amount', 'type', 'date'];
+        return data.keys().hasAll(allowedFields)
+          && data.keys().hasOnly(allowedFields)
+          && data.title is string
+          && data.title.size() > 0
+          && data.title.size() <= 120
+          && data.category is string
+          && data.category.size() > 0
+          && data.category.size() <= 60
+          && data.amount is number
+          && data.amount > 0
+          && data.type in ['income', 'expense']
+          && data.date is timestamp;
+      }
+
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner() && isValidTransaction(request.resource.data);
     }
   }
 }
