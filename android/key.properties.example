@@ -1,0 +1,7 @@
+# Plantilla de credenciales de firma para compilación release de Wallet UNSAAC.
+# Copia este archivo como android/key.properties (excluido de Git) y completa tus valores reales.
+# Nunca versiones android/key.properties ni el almacén de claves (*.jks / *.keystore).
+storePassword=CAMBIAR_STORE_PASSWORD
+keyPassword=CAMBIAR_KEY_PASSWORD
+keyAlias=wallet-unsaac-upload
+storeFile=keystore/wallet-unsaac.jks
