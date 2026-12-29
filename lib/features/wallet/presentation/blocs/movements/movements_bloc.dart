@@ -45,11 +45,6 @@ class MovementsBloc extends Bloc<MovementsEvent, MovementsState> {
   /// puede emitir [MovementsReady] en cada cambio. Los demás eventos se
   /// procesan de forma concurrente (comportamiento por defecto de `Bloc`), de
   /// modo que un alta o una baja no quedan bloqueadas por la escucha.
-  ///
-  /// TODO(hito1): la versión base captura el error del stream y lo descarta.
-  /// Debes emitir `MovementsFailure(loadFailureMessage)` cuando la lectura
-  /// falle y comprobar `emit.isDone`. Al fallar, `emit.forEach` cancela la
-  /// suscripción; un nuevo `MovementsStarted` puede reintentar la carga.
   Future<void> _onStarted(
     MovementsStarted event,
     Emitter<MovementsState> emit,
@@ -59,49 +54,65 @@ class MovementsBloc extends Bloc<MovementsEvent, MovementsState> {
       await emit.forEach<WalletSummary>(
         _repository.watchSummary(),
         onData: MovementsReady.new,
+        onError: (error, stackTrace) =>
+            const MovementsFailure(loadFailureMessage),
       );
     } on Exception {
-      // TODO(hito1): emitir MovementsFailure(loadFailureMessage) si el stream
-      // falla. La versión base deja el estado en carga.
+      if (!emit.isDone) emit(const MovementsFailure(loadFailureMessage));
+    } catch (_) {
+      if (!emit.isDone) emit(const MovementsFailure(loadFailureMessage));
     }
   }
 
-  /// TODO(hito1): envolver la operación en try/catch y emitir
-  /// `MovementsFailure(addFailureMessage)` si falla. En éxito no se emite un
-  /// estado: el stream notifica el nuevo resumen.
   Future<void> _onAdded(
     MovementAdded event,
     Emitter<MovementsState> emit,
   ) async {
-    await _repository.addMovement(event.movement);
+    try {
+      await _repository.addMovement(event.movement);
+    } on Exception {
+      if (!emit.isDone) emit(const MovementsFailure(addFailureMessage));
+    } catch (_) {
+      if (!emit.isDone) emit(const MovementsFailure(addFailureMessage));
+    }
   }
 
-  /// TODO(hito1): implementar la actualización siguiendo el mismo patrón que
-  /// el alta: llamar a `updateMovement`, capturar excepciones y emitir
-  /// `MovementsFailure(updateFailureMessage)` si falla. En éxito, el stream
-  /// emite el resumen actualizado.
   Future<void> _onUpdated(
     MovementUpdated event,
     Emitter<MovementsState> emit,
   ) async {
-    // TODO(hito1): reemplazar este cuerpo vacío.
+    try {
+      await _repository.updateMovement(event.movement);
+    } on Exception {
+      if (!emit.isDone) emit(const MovementsFailure(updateFailureMessage));
+    } catch (_) {
+      if (!emit.isDone) emit(const MovementsFailure(updateFailureMessage));
+    }
   }
 
-  /// TODO(hito1): capturar errores y emitir
-  /// `MovementsFailure(removeFailureMessage)`.
   Future<void> _onRemoved(
     MovementRemoved event,
     Emitter<MovementsState> emit,
   ) async {
-    await _repository.removeMovement(event.movementId);
+    try {
+      await _repository.removeMovement(event.movementId);
+    } on Exception {
+      if (!emit.isDone) emit(const MovementsFailure(removeFailureMessage));
+    } catch (_) {
+      if (!emit.isDone) emit(const MovementsFailure(removeFailureMessage));
+    }
   }
 
-  /// TODO(hito1): capturar errores y emitir
-  /// `MovementsFailure(clearFailureMessage)`.
   Future<void> _onCleared(
     MovementsCleared event,
     Emitter<MovementsState> emit,
   ) async {
-    await _repository.clearMovements();
+    try {
+      await _repository.clearMovements();
+    } on Exception {
+      if (!emit.isDone) emit(const MovementsFailure(clearFailureMessage));
+    } catch (_) {
+      if (!emit.isDone) emit(const MovementsFailure(clearFailureMessage));
+    }
   }
 }
