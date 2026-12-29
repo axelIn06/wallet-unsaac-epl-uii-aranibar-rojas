@@ -28,6 +28,9 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> {
   MovementType? _type;
   DateTimeRange? _range;
+  List<Movement>? _lastMovements;
+  DashboardFilter? _lastFilter;
+  DashboardData? _cachedData;
 
   DashboardFilter get _filter => DashboardFilter(
     type: _type,
@@ -36,6 +39,23 @@ class _DashboardPageState extends State<DashboardPage> {
   );
 
   bool get _hasFilters => _type != null || _range != null;
+
+  DashboardData _dashboardFor(List<Movement> movements) {
+    final currentFilter = _filter;
+    if (_cachedData != null &&
+        identical(_lastMovements, movements) &&
+        _lastFilter == currentFilter) {
+      return _cachedData!;
+    }
+    final computed = DashboardCalculator.calculate(
+      movements,
+      filter: currentFilter,
+    );
+    _lastMovements = movements;
+    _lastFilter = currentFilter;
+    _cachedData = computed;
+    return computed;
+  }
 
   Future<void> _pickRange() async {
     final now = DateTime.now();
@@ -85,10 +105,7 @@ class _DashboardPageState extends State<DashboardPage> {
               message: message,
             ),
             MovementsReady(:final summary) => _DashboardContent(
-              data: DashboardCalculator.calculate(
-                summary.movements,
-                filter: _filter,
-              ),
+              data: _dashboardFor(summary.movements),
               type: _type,
               range: _range,
               hasFilters: _hasFilters,
